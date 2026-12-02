@@ -1,0 +1,79 @@
+<div class="mx-auto max-w-3xl p-6">
+  <h1 class="mb-6 text-2xl font-semibold">Create eligibility session site</h1>
+
+  <form (submit)="onSubmit($event)" class="flex flex-col gap-6">
+    <mat-form-field class="w-full">
+      <mat-label>Name</mat-label>
+      <input matInput placeholder="My session site name" [formField]="createSessionSiteForm.name">
+      @for (error of createSessionSiteForm.name().errors(); track error) {
+        <mat-error>{{ error.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <fieldset class="flex flex-col gap-2 rounded-lg border border-gray-300 p-4">
+      <legend class="px-2 text-sm font-medium">Address</legend>
+
+      <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-3">
+        <mat-form-field class="w-full">
+          <mat-label>Street Number</mat-label>
+          <input matInput placeholder="32" [formField]="createSessionSiteForm.address.street_number">
+          @for (error of createSessionSiteForm.address.street_number().errors(); track error) {
+            <mat-error>{{ error.message }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full sm:col-span-2">
+          <mat-label>Street Name</mat-label>
+          <input matInput placeholder="RUE DU PORT" [formField]="createSessionSiteForm.address.street_name">
+          @for (error of createSessionSiteForm.address.street_name().errors(); track error) {
+            <mat-error>{{ error.message }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-3">
+        <mat-form-field class="w-full">
+          <mat-label>Post code</mat-label>
+          <input matInput placeholder="63000" [formField]="createSessionSiteForm.address.post_code">
+          @for (error of createSessionSiteForm.address.post_code().errors(); track error) {
+            <mat-error>{{ error.message }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full sm:col-span-2">
+          <mat-label>City</mat-label>
+          <input matInput placeholder="Clermont-Ferrand" [formField]="createSessionSiteForm.address.city">
+          @for (error of createSessionSiteForm.address.city().errors(); track error) {
+            <mat-error>{{ error.message }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </fieldset>
+
+    <fieldset class="rounded-lg border border-gray-300 p-4">
+      <legend class="px-2 text-sm font-medium">Coordinates</legend>
+
+      <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
+        <mat-form-field class="w-full">
+          <mat-label>Longitude</mat-label>
+          <input matInput placeholder="3.0863" [formField]="createSessionSiteForm.coordinates.longitude">
+          @for (error of createSessionSiteForm.coordinates.longitude().errors(); track error) {
+            <mat-error>{{ error.message }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="w-full">
+          <mat-label>Latitude</mat-label>
+          <input matInput placeholder="45.7772" [formField]="createSessionSiteForm.coordinates.latitude">
+          @for (error of createSessionSiteForm.coordinates.latitude().errors(); track error) {
+            <mat-error>{{ error.message }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </fieldset>
+
+    <div class="flex justify-end">
+      <button matButton="filled" type="submit">Create</button>
+    </div>
+  </form>
+</div>

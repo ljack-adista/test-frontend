@@ -1,0 +1,18 @@
+<div class="mx-auto max-w-3xl p-6">
+  <h1 class="mb-6 text-2xl font-semibold">Create eligibility session</h1>
+
+    <form (submit)="onSubmit($event)" class="flex flex-col gap-6">
+        <mat-form-field class="w-full">
+            <mat-label>Name</mat-label>
+            <input matInput placeholder="My session name" [formField]="createSessionForm.name">
+
+            @for (error of createSessionForm.name().errors(); track error) {
+            <mat-error>{{ error.message }}</mat-error>
+            }
+        </mat-form-field>
+
+        <div class="flex justify-end">
+            <button matButton="filled" type="submit">Create</button>
+        </div>
+    </form>
+</div>
